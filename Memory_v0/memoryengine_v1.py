@@ -1,3 +1,4 @@
+# Imports
 from dataclasses import dataclass
 from enum import Enum
 from datetime import datetime, timezone
@@ -5,7 +6,7 @@ from uuid import uuid4
 import math
 import re
 
-
+# Enums
 class MemoryType(str, Enum):
     SEMANTIC = "semantic"
     EPISODIC = "episodic"
@@ -31,7 +32,7 @@ class RetrievalResult:
     importance: float
     score: float
 
-
+# Memory Store
 class MemoryStore:
 
     def __init__(self):
@@ -53,12 +54,13 @@ class MemoryStore:
     def all(self) -> list[Memory]:
         return list(self.memories.values())
 
-
+# Memory Engine
 class MemoryEngine:
 
     def __init__(self):
         self.store = MemoryStore()
 
+    # Remembering the memory
     def remember(
         self,
         user_id: str,
@@ -83,6 +85,7 @@ class MemoryEngine:
 
         return memory
 
+    # Basic Retreival
     def retrieve(
         self,
         user_id: str,
@@ -137,6 +140,7 @@ class MemoryEngine:
 
         return results[:top_k]
 
+    # Update 
     def update(
         self,
         memory_id: str,
@@ -162,9 +166,11 @@ class MemoryEngine:
 
         return memory
 
+    # Delete
     def delete(self, memory_id: str) -> bool:
         return self.store.delete(memory_id)
 
+    # Static Methods
     @staticmethod
     def _tokenize(text: str) -> set[str]:
         return set(
