@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-memory-hybrid"
+version = "0.4.0"
+description = "A learning project combining Qdrant semantic retrieval with Neo4j graph expansion"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "qdrant-client>=1.14,<2",
+  "neo4j>=6.0,<7.0",
+  "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0,<10.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
